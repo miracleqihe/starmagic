@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 236" fill="none">
+  <defs>
+    <pattern id="grain" width="277" height="143" patternUnits="userSpaceOnUse">
+      <g fill="#d7c397">
+        <circle cx="16" cy="47" r=".8"/><circle cx="112" cy="22" r=".6"/><circle cx="72" cy="123" r=".8"/>
+        <circle cx="140" cy="66" r=".5"/><circle cx="251" cy="87" r=".7"/><circle cx="96" cy="104" r=".5"/>
+        <circle cx="224" cy="18" r="1"/><circle cx="169" cy="94" r=".85"/><circle cx="38" cy="28" r=".48"/>
+        <circle cx="195" cy="133" r=".6"/><circle cx="201" cy="112" r=".45"/><circle cx="241" cy="108" r=".43"/>
+        <circle cx="121" cy="133" r=".9"/><circle cx="47" cy="90" r=".9"/><circle cx="79" cy="62" r=".6"/>
+      </g>
+    </pattern>
+    <path id="spark" fill="#ebd3a2" d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z"/>
+    <g id="wheel" stroke="#c7ac77">
+      <circle r="291"/><circle r="300" stroke-dasharray="1 4" stroke-width="8"/>
+      <circle r="309"/><circle r="374"/><circle r="396" stroke-dasharray="3 6"/>
+      <circle r="555"/><circle r="569" stroke-dasharray="2 5"/>
+      <path d="M-400 0H400M0-400V400M-338-192 338 192M-338 192 338-192M-194-336 194 336M-194 336 194-336"/>
+    </g>
+  </defs>
+  <path fill="url(#grain)" opacity=".53" d="M0 0h1520v236H0z"/>
+  <use href="#wheel" transform="translate(274 -269) rotate(-23)" opacity=".16"/>
+  <use href="#wheel" transform="translate(1305 508) rotate(18)" opacity=".15"/>
+  <g stroke="#ae9dce" opacity=".24" stroke-width=".9">
+    <path d="M-100 98Q370 445 1110 18T1728 19M-220 253Q340 14 814 40T1700 125"/>
+    <path d="M-80 95Q370 434 1106 7T1720 20M-230 247Q340 4 812 31T1700 113" stroke-dasharray="1 5" stroke-width="2"/>
+    <path d="m-16 197 57-33 50-7 31-70 68 13M391 200l58-28 20-64 78 14 42-53 60 20 50-76M1255 28l59 23 52-26 53 48 58 22 48-40M1421 73l-5 77 61-55"/>
+  </g>
+  <g opacity=".92">
+    <use href="#spark" x="42" y="164"/><use href="#spark" x="122" y="87"/>
+    <use href="#spark" x="449" y="172"/><use href="#spark" x="589" y="69"/>
+    <use href="#spark" x="1314" y="51"/><use href="#spark" x="1419" y="73"/>
+    <use href="#spark" x="1416" y="150"/><use href="#spark" x="940" y="25"/>
+  </g>
+  <g fill="#dfc79a" opacity=".68">
+    <circle cx="91" cy="157" r="2"/><circle cx="190" cy="100" r="1.7"/>
+    <circle cx="391" cy="200" r="2"/><circle cx="469" cy="108" r="1.7"/>
+    <circle cx="547" cy="122" r="2.5"/><circle cx="649" cy="89" r="2.2"/><circle cx="699" cy="13" r="1.6"/>
+    <circle cx="1255" cy="28" r="1.7"/><circle cx="1366" cy="25" r="2"/><circle cx="1477" cy="95" r="2.4"/>
+  </g>
+</svg>
