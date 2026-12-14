@@ -1,6 +1,6 @@
 window.STARMAGIC_PRACTICE = {
   "version": "2.0.0",
-  "generatedAt": "2026-12-12T07:05:34.786Z",
+  "generatedAt": "2026-12-14T09:43:58.498Z",
   "counts": {
     "questions": 345,
     "L1": 115,

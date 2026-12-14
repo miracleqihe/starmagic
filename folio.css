@@ -415,6 +415,59 @@ body { font-variant-emoji: text; }
   .folio-art { top: 50px; }
   .folio-byline { letter-spacing: .02em; }
 }
+.study-guide .study-book-practice { margin-top: 28px; }
+.study-book-prose {
+  margin-top: 38px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule-strong);
+}
+.study-prose-head {
+  margin-bottom: 18px;
+}
+.study-prose-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-top: 4px;
+}
+.study-lecture-body {
+  font-size: 15px;
+  line-height: 1.92;
+}
+.study-lecture-body h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+.study-lecture-doc {
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--bg-page) 60%, transparent);
+  padding: 12px 18px;
+  margin-bottom: 14px;
+}
+.study-lecture-doc > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  list-style: none;
+}
+.study-lecture-doc > summary small {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 400;
+}
+.study-lecture-doc[open] > summary {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
 @media (prefers-reduced-motion: reduce) {
   .study-stage .grade-seal, .folio-art img { transition: none; }
 }

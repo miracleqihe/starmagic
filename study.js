@@ -316,11 +316,11 @@
     return `<nav class="folio-contents" aria-label="精读目录">
       <h3>${icon('list')} 本书目录</h3>
       <a href="#study-book-heading">开卷</a>
+      <a href="#book-full-prose">书志与全章正文</a>
       <a href="#study-book-terms">书中术语</a>
       <a href="#study-book-skills">随书演练</a>
       ${guide.skills.map((s,i)=>`<a class="skill-link" href="#skill-${esc(s.id)}"><i>${String(i+1).padStart(2,'0')}</i>${esc(s.title)}</a>`).join('')}
       <a href="#study-book-questions">书后练习</a>
-      <a href="${notesHref(id)}">书志全文 →</a>
     </nav>`;
   }
 
@@ -338,9 +338,16 @@
         <h2 id="study-book-heading" tabindex="-1">${icon('book')}开卷</h2>
         <p>${esc(guide.intro || doc.summary)}</p>
         <div class="study-banner-links">
+          <a class="codex-inline-link" href="#book-full-prose">直读本卷正文 ↓</a>
           <a class="codex-inline-link" href="#study-book-skills">随书演练 · ${guide.skills.length} 节 ↓</a>
-          <a class="codex-inline-link" href="${notesHref(doc.id)}">读书志全文 →</a>
         </div>
+      </section>
+      <section class="study-book-prose" id="book-full-prose" tabindex="-1" aria-labelledby="book-full-prose-heading">
+        <div class="study-prose-head">
+          <span class="section-eyebrow">Full Reading · 本卷精讲正文</span>
+          <h2 id="book-full-prose-heading">${icon('book')}书志与全章正文</h2>
+        </div>
+        <div class="article">${window.StarmagicMarkdown ? window.StarmagicMarkdown.render(doc.body, doc.path, { stripLeadingH1: true }) : ''}</div>
       </section>
       <section aria-labelledby="study-book-terms">
         <h2 id="study-book-terms" tabindex="-1">${icon("list")}书中术语</h2>
@@ -452,6 +459,31 @@
       </div>`;
   }
 
+  function renderLessonLecture(lesson, technique) {
+    const md = window.StarmagicMarkdown;
+    if (!md) return '';
+    if (technique.lecture) {
+      return `<section class="study-lesson-section study-lecture" aria-labelledby="daily-lecture-heading">
+        <h3 id="daily-lecture-heading">${icon('book')}本课精讲（先读懂，再演练）</h3>
+        <div class="article study-lecture-body">${md.render(technique.lecture, '', { stripLeadingH1: true })}</div>
+      </section>`;
+    }
+    const primaryDocs = [...(lesson.terms || []), ...(lesson.readings || [])]
+      .map(id => docs.get(id))
+      .filter(Boolean)
+      .slice(0, 2);
+    if (!primaryDocs.length) return '';
+    return `<section class="study-lesson-section study-lecture" aria-labelledby="daily-lecture-heading">
+      <h3 id="daily-lecture-heading">${icon('book')}本课精讲正文</h3>
+      ${primaryDocs.map((doc, idx) => `
+        <details class="study-lecture-doc" ${idx === 0 ? 'open' : ''}>
+          <summary><span>${esc(doc.title)}</span><small>${doc.kind === '03_Lexicon' ? '核心词条详解' : '配套精读原文'}</small></summary>
+          <div class="article study-lecture-body">${md.render(doc.body, doc.path, { stripLeadingH1: true })}</div>
+        </details>
+      `).join('')}
+    </section>`;
+  }
+
   function renderLesson(lesson, stage, progress, examReturnHref, remedy) {
     const index = stage.lessons.indexOf(lesson);
     const next = stage.lessons[index + 1];
@@ -481,6 +513,7 @@
           ${renderTermList(lesson.terms.map(id => termsById.get(id)))}
           ${renderMoreTerms([lesson])}
         </section>
+        ${renderLessonLecture(lesson, technique)}
         <section class="study-lesson-section" aria-labelledby="daily-skill-heading">
           <h3 id="daily-skill-heading">${icon('feather')}随课演练</h3>
           ${renderTechnique(lesson.book, technique, false)}

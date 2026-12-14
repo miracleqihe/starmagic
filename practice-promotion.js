@@ -299,4 +299,3 @@
     topicProgress, finishTopicStudy, nextTopicExercise, answerTopicExercise
   };
 })();
-

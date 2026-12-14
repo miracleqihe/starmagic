@@ -155,9 +155,9 @@
   function loadReaderMode() {
     try {
       const saved = localStorage.getItem('starmagic-reader-mode');
-      return saved === 'full' ? 'full' : 'protocol';
+      return saved === 'protocol' ? 'protocol' : 'full';
     } catch {
-      return 'protocol';
+      return 'full';
     }
   }
 
@@ -1140,7 +1140,7 @@
         i++;
         continue;
       }
-      if (/^\s*([-*_])\s*\1\s*$/.test(line)) {
+      if (/^\s*([-*_])(?:\s*\1){2,}\s*$/.test(line)) {
         out.push('<hr>');
         i++;
         continue;
@@ -1172,7 +1172,7 @@
       }
       const paragraph = [line];
       i++;
-      while (i < lines.length && lines[i].trim() && !/^(#{1,6})\s|^\s*([-*+]|\d+\.)\s+|^\s*>|^\s*```|^\s*\|/.test(lines[i])) {
+      while (i < lines.length && lines[i].trim() && !/^(#{1,6})\s|^\s*([-*+]|\d+\.)\s+|^\s*([-*_])(?:\s*\1){2,}\s*$|^\s*>|^\s*```|^\s*\|/.test(lines[i])) {
         paragraph.push(lines[i++]);
       }
       out.push(`<p>${inlineMarkdown(paragraph.join(' '), basePath)}</p>`);
@@ -1399,6 +1399,10 @@
       html = window.StarmagicPractice ? window.StarmagicPractice.renderPractice(params) : renderNotFound();
       title = '题库演练';
       nav = 'practice';
+    } else if (pathname === '/cosmos') {
+      html = window.StarmagicCosmos ? window.StarmagicCosmos.renderCosmos(params) : renderNotFound();
+      title = '天体新典';
+      nav = 'cosmos';
     } else if (pathname === '/atlas') {
       html = renderAtlas(params);
       title = '专题图谱';
@@ -1483,6 +1487,10 @@
     }
     if (pathname === '/practice') {
       window.StarmagicPractice?.bindPracticeEvents(state.cleanupFns);
+      return;
+    }
+    if (pathname === '/cosmos') {
+      window.StarmagicCosmos?.bindCosmosEvents(state.cleanupFns);
       return;
     }
 
@@ -1922,5 +1930,6 @@
     render();
   }
 
+  window.StarmagicMarkdown = { render: renderMarkdown };
   init();
 })();
